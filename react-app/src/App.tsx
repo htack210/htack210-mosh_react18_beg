@@ -1,11 +1,11 @@
-import ListGroup from "./components/ListGroup";
+import ListGroup from "./components/ListGroup/";
 
 import { useState } from "react";
-import Alert from "./components/Alert";
-import MyButton from "./components/MyButton";
+// import Alert from "./components/Alert";
+// import MyButton from "./components/MyButton";
 
 function App() {
-  const [showAlert, setShowAlert] = useState(false);
+  // const [showAlert, setShowAlert] = useState(false);
 
   const cities = [
     'People\'s Republic of New York',
