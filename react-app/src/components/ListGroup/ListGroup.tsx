@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import './ListGroup.css';
+import styles from './ListGroup.module.css';
 
 interface ListGroupProps {
     items: string[];
@@ -15,9 +15,9 @@ function ListGroup({ items, heading, onSelectItem }: ListGroupProps) {
         <>
             <h1>{heading}</h1>
             {items.length === 0 && <p>No item(s) found.</p>}
-            <ul className="list-group">
+            <ul className={styles['list-group']}>
                 {items.map((item, index) => (
-                    <li className={selectedIndex === index ? 'list-group-item active' : 'list-group-item'}
+                    <li className={selectedIndex === index ? styles['list-group-item'] + ' ' + styles['active'] : styles['list-group-item']}
                         key={index}
                         onClick={() => {
                             setSelectedIndex(index);
