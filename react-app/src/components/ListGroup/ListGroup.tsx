@@ -1,5 +1,28 @@
 import { useState } from 'react';
-import styles from './ListGroup.module.css';
+import './ListGroup.css';
+import styled from 'styled-components'
+
+const StyledUl = styled.ul`
+    list-style: none;
+    padding: 5px;
+`;
+
+const StyledContainer = styled.div`
+    background: LightSkyBlue;
+    max-width: 600px;
+`;
+
+const ListItem = styled.li`
+    cursor: pointer;
+    padding: 8px;
+    &:hover {
+        background: lightgray;
+    }
+    &.active {
+        background: gray;
+        color: white;
+    }
+`;
 
 interface ListGroupProps {
     items: string[];
@@ -12,12 +35,13 @@ function ListGroup({ items, heading, onSelectItem }: ListGroupProps) {
     const [selectedIndex, setSelectedIndex] = useState(-1);
 
     return (
-        <>
+        <StyledContainer>
             <h1>{heading}</h1>
             {items.length === 0 && <p>No item(s) found.</p>}
-            <ul className={[styles.listGroup, styles.container].join(' ')}>
+            <StyledUl>
                 {items.map((item, index) => (
-                    <li className={selectedIndex === index ? styles.listGroupItem + ' ' + styles.active : styles.listGroupItem}
+                    <ListItem
+                        className={selectedIndex === index ? "active" : ""}
                         key={index}
                         onClick={() => {
                             setSelectedIndex(index);
@@ -25,10 +49,10 @@ function ListGroup({ items, heading, onSelectItem }: ListGroupProps) {
                         }}
                     >
                         {item}
-                    </li>
+                    </ListItem>
                 ))}
-            </ul >
-        </>);
+            </StyledUl>
+        </StyledContainer>);
 
 }
 
