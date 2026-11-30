@@ -15,9 +15,9 @@ function ListGroup({ items, heading, onSelectItem }: ListGroupProps) {
         <>
             <h1>{heading}</h1>
             {items.length === 0 && <p>No item(s) found.</p>}
-            <ul className={styles['list-group']}>
+            <ul className={[styles.listGroup, styles.container].join(' ')}>
                 {items.map((item, index) => (
-                    <li className={selectedIndex === index ? styles['list-group-item'] + ' ' + styles['active'] : styles['list-group-item']}
+                    <li className={selectedIndex === index ? styles.listGroupItem + ' ' + styles.active : styles.listGroupItem}
                         key={index}
                         onClick={() => {
                             setSelectedIndex(index);

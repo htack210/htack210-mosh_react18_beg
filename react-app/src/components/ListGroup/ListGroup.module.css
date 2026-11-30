@@ -1,4 +1,10 @@
-.list-group {
+.listGroup {
     list-style-type: none;
     padding: 0;
+}
+
+.container {
+    background: yellow;
+    /* margin: 0 auto; */
+    max-width: 600px;
 }
