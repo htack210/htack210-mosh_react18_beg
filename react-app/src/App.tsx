@@ -1,39 +1,25 @@
-import ListGroup from "./components/ListGroup/";
+import { useState } from "react";
+import { produce } from "immer";
 
-// import { useState } from "react";
-// import Alert from "./components/Alert";
-// import MyButton from "./components/MyButton";
 
 function App() {
-  // const [showAlert, setShowAlert] = useState(false);
+  const [bugs, setbugs] = useState([
+    { id: 1, title: "Bug 1", fixed: false },
+    { id: 2, title: "Bug 2", fixed: false },
+  ]);
 
-  const cities = [
-    'People\'s Republic of New York',
-    'People\'s Republic of San Francisco',
-    'Tokyo',
-    'Caliphate of London',
-    'Caliphate of Paris'
-  ];
-
-  const handleSelectItem = (index: number, item: string) => {
-    console.log(index, item);
+  const handleClick = () => {
+    // setbugs(bugs.map(bug => bug.id === 1 ? { ...bug, fixed: true } : bug))
+    setbugs(produce(draft => {
+      const bug = draft.find(bug => bug.id === 1);
+      if (bug) bug.fixed = true;
+    }))
   };
-
-  // const handleClick = () => {
-  //   setShowAlert(true);
-  // };
 
   return (
     <div>
-      <ListGroup items={cities} heading="Cities" onSelectItem={handleSelectItem} />
-
-      {/* {showAlert && <Alert onClose={() => setShowAlert(false)}>
-        This is an alert!
-      </Alert>}
-
-      <MyButton onClick={handleClick}>
-        <h1>Click Me</h1>
-      </MyButton> */}
+      {bugs.map(bug => <p key={bug.id}>{bug.title} {bug.fixed ? "Fixed" : "New"}</p>)}
+      <button onClick={handleClick}>Click Me</button>
     </div>
   );
 }
