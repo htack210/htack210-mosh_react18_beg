@@ -27,7 +27,7 @@ function App() {
       {/* <ListGroup items={cities} heading="Cities" onSelectItem={handleSelectItem} /> */}
 
       {showAlert && <Alert onClose={() => setShowAlert(false)}>
-        <h1>This is an alert!</h1>
+        This is an alert!
       </Alert>}
 
       <MyButton onClick={handleClick}>

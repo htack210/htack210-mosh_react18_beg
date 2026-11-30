@@ -12,7 +12,8 @@ const MyButton = ({ children, onClick, color = 'primary' }: Props) => {
       type="button"
       className={'btn  btn-' + color}
       onClick={onClick}
-    >{children}</button>
+    >{children}
+    </button>
   );
 };
 
